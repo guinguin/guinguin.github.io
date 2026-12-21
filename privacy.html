@@ -5,8 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dollaro - Privacy Policy</title>
     <meta name="description" content="How the Dollaro currency converter handles your data: it collects none itself, and what the ads and the rate downloads involve.">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://guinguin.github.io/privacy.html">
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <style>
+        :root {
+            --primary: #0E7C61;
+            --on-primary: #FFFFFF;
+            --bg: #F6F5F2;
+            --card: #FFFFFF;
+            --text: #111413;
+            --muted: #5C635F;
+            --line: #E2DFD8;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #4FD1A5;
+                --on-primary: #04261C;
+                --bg: #0E1110;
+                --card: #171B1A;
+                --text: #EDEFEE;
+                --muted: #98A19C;
+                --line: #2A302E;
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -15,14 +40,14 @@
         }
 
         body {
-            background-color: #f3f4f6;
-            color: #1f2937;
+            background-color: var(--bg);
+            color: var(--text);
             line-height: 1.6;
         }
 
         header {
-            background: linear-gradient(to right, #0d9488, #2563eb);
-            color: white;
+            background: var(--primary);
+            color: var(--on-primary);
             padding: 1.5rem;
             text-align: center;
         }
@@ -44,7 +69,8 @@
         }
 
         .card {
-            background: white;
+            background: var(--card);
+            border: 1px solid var(--line);
             border-radius: 1rem;
             padding: 1.5rem 1.75rem;
             margin-bottom: 1.25rem;
@@ -54,7 +80,7 @@
         h2 {
             font-size: 1.25rem;
             margin-bottom: 0.5rem;
-            color: #0f766e;
+            color: var(--primary);
         }
 
         p, li {
@@ -74,11 +100,17 @@
         }
 
         a {
-            color: #2563eb;
+            color: var(--primary);
+        }
+
+        a:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
         .updated {
-            color: #6b7280;
+            color: var(--muted);
             font-size: 0.9rem;
             margin-bottom: 1rem;
             text-align: center;
@@ -87,7 +119,7 @@
         footer {
             text-align: center;
             padding: 1.5rem 1rem 2.5rem;
-            color: #6b7280;
+            color: var(--muted);
             font-size: 0.9rem;
         }
     </style>

@@ -1,227 +1,497 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dollaro - Your Financial Companion</title>
-    <meta name="description" content="Download Dollaro, your financial companion, on Google Play Store. Suitable for everyone, with over 10+ downloads!">
-    <meta name="keywords" content="Dollaro, finance app, Google Play, mobile app">
-    <meta name="author" content="Dollaro Team">
+    <title>Dollaro: Currency Converter for Android</title>
+    <meta name="description" content="Fast currency converter for Android with rate history, rate alerts, a home-screen widget and calculator keys. 155 currencies, no account, light and dark mode, phones and tablets.">
+    <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1110" media="(prefers-color-scheme: dark)">
+    <meta name="color-scheme" content="light dark">
+    <link rel="canonical" href="https://guinguin.github.io/">
     <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dollaro: Currency Converter">
+    <meta property="og:description" content="Fast, clean currency converter with rate history, rate alerts, a widget and calculator keys. No account needed.">
+    <meta property="og:url" content="https://guinguin.github.io/">
+    <meta property="og:image" content="https://guinguin.github.io/images/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Dollaro: Currency Converter",
+        "operatingSystem": "Android",
+        "applicationCategory": "FinanceApplication",
+        "description": "Fast, clean currency converter for 155 currencies with rate history, rate alerts, a home-screen widget and calculator keys.",
+        "url": "https://guinguin.github.io/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.dollaro.app",
+        "image": "https://guinguin.github.io/images/og-image.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+    </script>
+
     <style>
+        :root {
+            --primary: #0E7C61;
+            --on-primary: #FFFFFF;
+            --primary-tint: #E8F4EF;
+            --on-tint: #0A4A3A;
+            --bg: #F6F5F2;
+            --card: #FFFFFF;
+            --text: #111413;
+            --muted: #5C635F;
+            --line: #E2DFD8;
+            --shadow: 0 1px 3px rgba(17, 20, 19, 0.08), 0 8px 24px rgba(17, 20, 19, 0.06);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: #4FD1A5;
+                --on-primary: #04261C;
+                --primary-tint: #12241F;
+                --on-tint: #BDF0DD;
+                --bg: #0E1110;
+                --card: #171B1A;
+                --text: #EDEFEE;
+                --muted: #98A19C;
+                --line: #2A302E;
+                --shadow: 0 1px 3px rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35);
+            }
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        html {
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
-            background-color: #f3f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
         }
 
-        /* Header */
-        header {
-            background: linear-gradient(to right, #0d9488, #2563eb);
-            color: white;
-            padding: 1.5rem;
-            text-align: center;
+        a {
+            color: var(--primary);
         }
 
-        header h1 {
-            font-size: 2.25rem;
-            font-weight: 700;
+        a:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+            border-radius: 4px;
         }
 
-        header p {
-            margin-top: 0.5rem;
-            font-size: 1.125rem;
-        }
-
-        /* Main Content */
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 3rem 1rem;
-        }
-
-        /* App Info Section */
-        .app-info {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            gap: 2rem;
-        }
-
-        .app-info-text {
-            flex: 1;
-            max-width: 100%;
-        }
-
-        .app-info-text h2 {
-            font-size: 1.875rem;
-            font-weight: 600;
-            color: #1f2937;
-        }
-
-        .app-info-text p {
-            margin-top: 1rem;
-            color: #4b5563;
-            font-size: 1rem;
-        }
-
-        .app-info-text a {
-            display: inline-block;
-            margin-top: 1.5rem;
-            background-color: #2563eb;
-            color: white;
-            font-weight: 600;
-            padding: 0.75rem 1.5rem;
-            border-radius: 0.375rem;
-            text-decoration: none;
-            transition: background-color 0.2s;
-        }
-
-        .app-info-text a:hover {
-            background-color: #1d4ed8;
-        }
-
-        .app-info-text a.secondary {
-            margin-left: 0.75rem;
-            background-color: transparent;
-            color: #2563eb;
-            box-shadow: inset 0 0 0 2px #2563eb;
-        }
-
-        .app-info-text a.secondary:hover {
-            background-color: #e0e7ff;
-        }
-
-        .app-info img {
+        img {
+            display: block;
             max-width: 100%;
             height: auto;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
-        /* Features Section */
-        .features {
-            margin-top: 3rem;
+        .wrap {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
         }
 
-        .features h2 {
-            font-size: 1.875rem;
+        /* Hero */
+        .hero {
+            padding: 3rem 0 2.5rem;
+        }
+
+        .hero .wrap {
+            display: grid;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .brand img {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .brand span {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 6vw, 3rem);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .lead {
+            margin-top: 1rem;
+            font-size: 1.15rem;
+            color: var(--muted);
+            max-width: 34rem;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.75rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 999px;
             font-weight: 600;
-            color: #1f2937;
+            text-decoration: none;
+            background: var(--primary);
+            color: var(--on-primary);
+            transition: filter 0.15s;
+        }
+
+        .btn:hover {
+            filter: brightness(1.08);
+        }
+
+        .btn.secondary {
+            background: transparent;
+            color: var(--primary);
+            box-shadow: inset 0 0 0 2px var(--primary);
+        }
+
+        .btn.secondary:hover {
+            background: var(--primary-tint);
+            filter: none;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid var(--text);
+            outline-offset: 3px;
+            border-radius: 999px;
+        }
+
+        .facts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            list-style: none;
+        }
+
+        .facts li {
+            background: var(--primary-tint);
+            color: var(--on-tint);
+            border-radius: 999px;
+            padding: 0.25rem 0.8rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .shot {
+            border-radius: 28px;
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            background: var(--card);
+        }
+
+        .hero .shot {
+            width: min(100%, 300px);
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        section {
+            padding: 2.5rem 0;
+        }
+
+        h2 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            letter-spacing: -0.01em;
             text-align: center;
         }
 
-        .features-grid {
+        .sub {
+            text-align: center;
+            color: var(--muted);
+            margin: 0.5rem auto 0;
+            max-width: 36rem;
+        }
+
+        .grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
+            gap: 1.25rem;
             margin-top: 2rem;
         }
 
-        .feature-card {
-            background-color: white;
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 1.25rem;
             padding: 1.5rem;
-            border-radius: 0.5rem;
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .card h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .card ul {
+            margin-top: 0.75rem;
+            padding-left: 1.2rem;
+            color: var(--muted);
+        }
+
+        .card li + li {
+            margin-top: 0.35rem;
+        }
+
+        /* Screens */
+        .screens {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 1.75rem;
+            margin-top: 2rem;
+        }
+
+        figure {
+            width: min(100%, 260px);
+        }
+
+        figcaption {
+            margin-top: 0.75rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        figure.wide {
+            width: min(100%, 880px);
+            margin: 2.5rem auto 0;
+        }
+
+        figure.wide .shot {
+            border-radius: 20px;
+        }
+
+        /* Privacy band */
+        .band {
+            background: var(--primary-tint);
+            border-radius: 1.5rem;
+            padding: 2rem 1.5rem;
             text-align: center;
         }
 
-        .feature-card h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            color: #1f2937;
+        .band h2 {
+            color: var(--on-tint);
         }
 
-        .feature-card p {
-            margin-top: 0.5rem;
-            color: #4b5563;
+        .band p {
+            margin: 0.75rem auto 0;
+            max-width: 38rem;
+            color: var(--on-tint);
+        }
+
+        .band .btn {
+            margin-top: 1.25rem;
         }
 
         /* Footer */
         footer {
-            background-color: #1f2937;
-            color: white;
-            padding: 1.5rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid var(--line);
+            padding: 2rem 0 2.5rem;
             text-align: center;
+            color: var(--muted);
+            font-size: 0.95rem;
         }
 
-        footer p {
-            font-size: 1rem;
+        footer p + p {
+            margin-top: 0.5rem;
         }
 
-        /* Responsive Design */
-        @media (min-width: 768px) {
-            .app-info {
-                flex-direction: row;
+        footer .small {
+            font-size: 0.85rem;
+        }
+
+        @media (min-width: 640px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 860px) {
+            .hero {
+                padding: 4.5rem 0 3.5rem;
             }
 
-            .app-info-text {
-                max-width: 50%;
+            .hero .wrap {
+                grid-template-columns: 1.2fr 1fr;
             }
 
-            .app-info img {
-                max-width: 50%;
+            .hero .shot {
+                width: 300px;
+                margin: 0 0 0 auto;
             }
+        }
 
-            .features-grid {
+        @media (min-width: 960px) {
+            .grid {
                 grid-template-columns: repeat(3, 1fr);
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header Section -->
-    <header>
-        <div>
-            <h1>Dollaro</h1>
-            <p>Your high-performance tool for anyone needing quick currency conversions.</p>
+    <header class="hero">
+        <div class="wrap">
+            <div>
+                <div class="brand">
+                    <img src="images/icon-192.png" width="64" height="64" alt="Dollaro app icon">
+                    <span>Dollaro</span>
+                </div>
+                <h1>The currency converter that stays out of your way.</h1>
+                <p class="lead">Fast currency converter with rate history, alerts, a widget and calculator keys. 155 currencies, light and dark, phones and tablets.</p>
+                <div class="buttons">
+                    <a class="btn" href="https://play.google.com/store/apps/details?id=com.dollaro.app">Get it on Google Play</a>
+                    <a class="btn secondary" href="privacy.html">Privacy policy</a>
+                </div>
+                <ul class="facts">
+                    <li>No account</li>
+                    <li>Works offline</li>
+                    <li>Rates every 4 hours</li>
+                    <li>Free</li>
+                </ul>
+            </div>
+            <picture>
+                <source media="(prefers-color-scheme: dark)" srcset="images/phone-converter-dark.webp">
+                <img class="shot" src="images/phone-converter-light.webp" width="540" height="1080" alt="Dollaro converting US dollars to euros, with the rate and the change since yesterday">
+            </picture>
         </div>
     </header>
 
-    <!-- Main Content -->
     <main>
-        <!-- App Info Section -->
-        <section class="app-info">
-            <div class="app-info-text">
-                <h2>Discover Dollaro</h2>
-                <p>Dollaro is a fast and reliable currency converter app for international travelers and online shoppers.</p>
-                <a href="https://play.google.com/store/apps/details?id=com.dollaro.app" target="_blank">Download on Google Play</a>
-                <a class="secondary" href="privacy.html">Privacy policy</a>
+        <section>
+            <div class="wrap">
+                <h2>Everything a converter should do</h2>
+                <p class="sub">Type an amount, pick two currencies, and the result is there at once.</p>
+                <div class="grid">
+                    <div class="card">
+                        <h3>Convert in seconds</h3>
+                        <ul>
+                            <li>Calculator keys: type 12.5 + 8 × 3.2 or 1.5k</li>
+                            <li>Paste an amount: $1,234.56 or 1.234,56 €</li>
+                            <li>Pin up to 6 currencies and see them all at once</li>
+                            <li>Add your card's margin to see what you really pay</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>See where a rate is going</h3>
+                        <ul>
+                            <li>History chart for any pair, from 1 month to all time</li>
+                            <li>Drag along the line to read any day</li>
+                            <li>Change, high and low for the period</li>
+                            <li>Flip the pair with one tap</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Get notified at your number</h3>
+                        <ul>
+                            <li>"Tell me when USD/ILS rises above 3.60"</li>
+                            <li>One notification, and a tap opens that pair</li>
+                            <li>Up to 10 alerts, checked in the background</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Always within reach</h3>
+                        <ul>
+                            <li>Home-screen widget in five sizes</li>
+                            <li>Quick Settings tile with your last pair</li>
+                            <li>Long-press the icon for recent pairs, history and alerts</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Built for bigger screens</h3>
+                        <ul>
+                            <li>On a tablet, the converter sits beside a live rate history</li>
+                            <li>Keyboard support: digits, operators, Enter, Ctrl+V</li>
+                            <li>Light and dark mode that follow your phone</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Clear about the numbers</h3>
+                        <ul>
+                            <li>Mid-market rates from about 112 central banks</li>
+                            <li>Always shows how old the rates are</li>
+                            <li>Works offline with the last rates</li>
+                            <li>Your number format, decimals and theme</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-            <img src="https://play-lh.googleusercontent.com/NZY7w6-sj1NKP2uVzstA9TMy5CSSXGKwWnoQRXkvwyFfmORVcwoNIa7fxcQwxtNxLxlk0_DBzQAZsPGHsNaWaQ=w480-h960-rw" alt="Dollaro App Screenshot">
         </section>
 
-        <!-- Features Section -->
-        <section class="features">
-            <h2>Why Choose Dollaro?</h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>Easy to Use</h3>
-                    <p>Intuitive interface for seamless financial management.</p>
+        <section>
+            <div class="wrap">
+                <h2>A look inside</h2>
+                <div class="screens">
+                    <figure>
+                        <picture>
+                            <source media="(prefers-color-scheme: dark)" srcset="images/phone-history-dark.webp">
+                            <img class="shot" src="images/phone-history-light.webp" width="540" height="907" loading="lazy" alt="Rate history chart for USD to EUR with a finger on a past day">
+                        </picture>
+                        <figcaption>Rate history</figcaption>
+                    </figure>
+                    <figure>
+                        <picture>
+                            <source media="(prefers-color-scheme: dark)" srcset="images/phone-alerts-dark.webp">
+                            <img class="shot" src="images/phone-alerts-light.webp" width="540" height="720" loading="lazy" alt="The rate alerts list with a target and the current rate for each pair">
+                        </picture>
+                        <figcaption>Rate alerts</figcaption>
+                    </figure>
                 </div>
-                <div class="feature-card">
-                    <h3>For Everyone</h3>
-                    <p>Designed for users of all ages and experience levels.</p>
-                </div>
-                <div class="feature-card">
-                    <h3>Regular Updates</h3>
-                    <p>Continuous improvements and new features delivered regularly.</p>
+                <figure class="wide">
+                    <picture>
+                        <source media="(prefers-color-scheme: dark)" srcset="images/tablet-landscape-dark.webp">
+                        <img class="shot" src="images/tablet-landscape-light.webp" width="1280" height="800" loading="lazy" alt="Dollaro on a tablet: the converter on the left and the live rate history on the right">
+                    </picture>
+                    <figcaption>On a tablet, the converter sits beside a live rate history</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section>
+            <div class="wrap">
+                <div class="band">
+                    <h2>Private by design</h2>
+                    <p>No account and no sign-in. Your amounts, pairs and alerts stay on your phone. One small banner ad on the converter screen, and nowhere else.</p>
+                    <a class="btn" href="privacy.html">Read the privacy policy</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer Section -->
     <footer>
-        <div>
-            <p>&copy; 2026 Dollaro app. &middot; <a href="privacy.html" style="color: inherit;">Privacy policy</a></p>
+        <div class="wrap">
+            <p>&copy; 2026 Dollaro &middot; <a href="privacy.html">Privacy policy</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.dollaro.app">Google Play</a></p>
+            <p class="small">Exchange rates from <a href="https://frankfurter.dev">Frankfurter</a> (central bank data). Mid-market rates: banks and card networks add fees, so what you pay can differ slightly. For information only, not financial advice.</p>
         </div>
     </footer>
 </body>
